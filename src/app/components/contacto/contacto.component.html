@@ -1,0 +1,114 @@
+<div class="hero-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h1 class="display-4 text-white mb-3">Contáctanos</h1>
+                <p class="lead text-white mb-4">¿Tienes alguna pregunta o sugerencia? Estamos aquí para ayudarte</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container mt-5 mb-5">
+    <div class="row">
+        <!-- Información de Contacto -->
+        <div class="col-12 col-lg-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h3 class="card-title mb-4">Información de Contacto</h3>
+
+                    <div class="mb-4">
+                        <h5><i class="bi bi-geo-alt"></i> Ubicación</h5>
+                        <p class="text-muted">Bogotá, Colombia</p>
+                    </div>
+
+                    <div class="mb-4">
+                        <h5><i class="bi bi-envelope"></i> Email</h5>
+                        <p class="text-muted">contacto&#64;cinereview.com</p>
+                    </div>
+
+                    <div class="mb-4">
+                        <h5><i class="bi bi-phone"></i> Teléfono</h5>
+                        <p class="text-muted">+57 (1) 234-5678</p>
+                    </div>
+
+                    <div class="mb-4">
+                        <h5><i class="bi bi-clock"></i> Horario de Atención</h5>
+                        <p class="text-muted">Lunes a Viernes: 9:00 AM - 6:00 PM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Formulario de Contacto -->
+        <div class="col-12 col-lg-8">
+            <div class="card">
+                <div class="card-body">
+                    <h3 class="card-title mb-4">Envíanos un Mensaje</h3>
+
+                    <div *ngIf="submitted" class="alert alert-success" role="alert">
+                        ¡Mensaje enviado exitosamente! Te responderemos pronto.
+                    </div>
+
+                    <form (ngSubmit)="onSubmit()">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="nombre" class="form-label">Nombre completo *</label>
+                                <input type="text" class="form-control" id="nombre" [(ngModel)]="contactForm.nombre"
+                                    name="nombre" required placeholder="Tu nombre" />
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="email" class="form-label">Email *</label>
+                                <input type="email" class="form-control" id="email" [(ngModel)]="contactForm.email"
+                                    name="email" required placeholder="tu@email.com" />
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="asunto" class="form-label">Asunto</label>
+                            <input type="text" class="form-control" id="asunto" [(ngModel)]="contactForm.asunto"
+                                name="asunto" placeholder="Asunto del mensaje" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="mensaje" class="form-label">Mensaje *</label>
+                            <textarea class="form-control" id="mensaje" [(ngModel)]="contactForm.mensaje" name="mensaje"
+                                rows="6" required placeholder="Escribe tu mensaje aquí..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-danger btn-lg">
+                            Enviar Mensaje
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Información Adicional -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card bg-light">
+                <div class="card-body text-center py-5">
+                    <h3 class="mb-3">¿Por qué CineReview?</h3>
+                    <p class="lead mb-4">Somos tu fuente confiable para descubrir y explorar el mundo del cine</p>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <h5>🎬 Miles de Películas</h5>
+                            <p class="text-muted">Accede a información detallada de miles de películas</p>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <h5>⭐ Reseñas Auténticas</h5>
+                            <p class="text-muted">Lee y comparte opiniones con otros cinéfilos</p>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <h5>🔍 Búsqueda Avanzada</h5>
+                            <p class="text-muted">Encuentra películas por género, año y popularidad</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

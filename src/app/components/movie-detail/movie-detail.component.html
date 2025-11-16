@@ -1,0 +1,143 @@
+<!-- Loading -->
+<div *ngIf="loading" class="text-center mt-5">
+    <div class="spinner-border text-danger">
+        <span class="visually-hidden">Cargando...</span>
+    </div>
+</div>
+
+<!-- Detalle de la Película -->
+<div *ngIf="!loading && movie">
+    <!-- Backdrop -->
+    <div class="movie-backdrop"
+        [style.background-image]="'url(' + moviesService.getImageUrl(movie.backdrop_path, 'original') + ')'"></div>
+
+    <div class="container mt-4">
+        <!-- Información Principal -->
+        <div class="row">
+            <div class="col-12 col-md-4 col-lg-3 mb-4">
+                <img [src]="moviesService.getImageUrl(movie.poster_path)" [alt]="movie.title"
+                    class="img-fluid rounded shadow" />
+            </div>
+            <div class="col-12 col-md-8 col-lg-9">
+                <h1 class="display-5 mb-3">{{ movie.title }}</h1>
+
+                <div class="mb-3">
+                    <span class="badge bg-danger me-2">⭐ {{ movie.vote_average.toFixed(1) }}/10</span>
+                    <span class="text-muted">{{ movie.release_date?.split('-')[0] || 'N/A' }}</span>
+                    <span class="text-muted mx-2">•</span>
+                    <span class="text-muted">{{ movie.runtime || 0 }} min</span>
+                </div>
+
+                <div class="mb-3">
+                    <span *ngFor="let genre of movie.genres" class="genre-badge">{{ genre.name }}</span>
+                </div>
+
+                <h4>Sinopsis</h4>
+                <p class="lead">{{ movie.overview || 'Sin sinopsis disponible' }}</p>
+
+                <div class="row mt-4">
+                    <div class="col-6 col-sm-4 col-md-3 mb-3">
+                        <strong>Director:</strong>
+                        <p class="mb-0">{{ getDirector() }}</p>
+                    </div>
+                    <div class="col-6 col-sm-4 col-md-3 mb-3">
+                        <strong>Fecha:</strong>
+                        <p class="mb-0">{{ formatDate(movie.release_date) }}</p>
+                    </div>
+                    <div class="col-6 col-sm-4 col-md-3 mb-3">
+                        <strong>Presupuesto:</strong>
+                        <p class="mb-0">{{ formatMoney(movie.budget) }}</p>
+                    </div>
+                    <div class="col-6 col-sm-4 col-md-3 mb-3">
+                        <strong>Recaudación:</strong>
+                        <p class="mb-0">{{ formatMoney(movie.revenue) }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reparto -->
+        <div class="row mt-5" *ngIf="getMainCast().length > 0">
+            <div class="col-12">
+                <h3 class="mb-4">Reparto Principal</h3>
+                <div class="row">
+                    <div class="col-6 col-sm-4 col-md-3 col-lg-2" *ngFor="let actor of getMainCast()">
+                        <div class="cast-card">
+                            <img [src]="moviesService.getImageUrl(actor.profile_path, 'w185')" [alt]="actor.name" />
+                            <div class="cast-name">{{ actor.name }}</div>
+                            <div class="cast-character">{{ actor.character }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Galería -->
+        <div class="row mt-5" *ngIf="getGalleryImages().length > 0">
+            <div class="col-12">
+                <h3 class="mb-4">Galería</h3>
+                <div class="row">
+                    <div class="col-6 col-sm-4 col-md-3" *ngFor="let image of getGalleryImages()">
+                        <div class="gallery-item">
+                            <img [src]="moviesService.getImageUrl(image.file_path)" alt="Imagen de la película" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Formulario de Reseña -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <h3 class="mb-4">Agregar Reseña</h3>
+                <div class="card">
+                    <div class="card-body">
+                        <form (ngSubmit)="submitReview()">
+                            <div class="mb-3">
+                                <label for="reviewerName" class="form-label">Tu nombre:</label>
+                                <input type="text" class="form-control" id="reviewerName" [(ngModel)]="reviewForm.name"
+                                    name="name" />
+                            </div>
+                            <div class="mb-3">
+                                <label for="reviewRating" class="form-label">Calificación:</label>
+                                <select class="form-select" id="reviewRating" [(ngModel)]="reviewForm.rating"
+                                    name="rating">
+                                    <option value="">Selecciona...</option>
+                                    <option value="5">⭐⭐⭐⭐⭐ Excelente</option>
+                                    <option value="4">⭐⭐⭐⭐ Muy buena</option>
+                                    <option value="3">⭐⭐⭐ Buena</option>
+                                    <option value="2">⭐⭐ Regular</option>
+                                    <option value="1">⭐ Mala</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="reviewText" class="form-label">Tu reseña:</label>
+                                <textarea class="form-control" id="reviewText" [(ngModel)]="reviewForm.text" name="text"
+                                    rows="4"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-danger">Publicar Reseña</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Comentarios de Usuarios -->
+        <div class="row mt-5 mb-5">
+            <div class="col-12">
+                <h3 class="mb-4">Comentarios de Usuarios</h3>
+                <div *ngIf="reviews.length === 0" class="alert alert-info">
+                    Aún no hay reseñas para esta película. ¡Sé el primero en opinar!
+                </div>
+                <div *ngFor="let review of reviews" class="review-card">
+                    <div class="review-header">
+                        <span class="review-author">{{ review.name }}</span>
+                        <span class="review-rating">{{ getStars(review.rating) }}</span>
+                    </div>
+                    <p class="review-text">{{ review.text }}</p>
+                    <small class="review-date">Publicado el {{ formatDate(review.date) }}</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

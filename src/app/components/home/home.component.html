@@ -1,0 +1,93 @@
+<!-- Hero Section -->
+<div class="hero-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h1 class="display-4 text-white mb-3">Descubre tu Próxima Película</h1>
+                <p class="lead text-white mb-4">Miles de películas, reseñas y recomendaciones</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Buscador y Filtros -->
+<div class="container mt-4 mb-4">
+    <div class="row">
+        <div class="col-12 col-md-8 col-lg-6 mx-auto">
+            <div class="input-group">
+                <input type="text" class="form-control" [(ngModel)]="searchQuery" (keyup.enter)="searchMovies()"
+                    placeholder="Buscar películas..." />
+                <button class="btn btn-danger" type="button" (click)="searchMovies()">
+                    Buscar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filtros -->
+    <div class="row mt-3">
+        <div class="col-12 col-sm-6 col-md-4 mb-2">
+            <select class="form-select" [(ngModel)]="filters.genre" (change)="loadMoviesWithFilters()">
+                <option value="">Todos los géneros</option>
+                <option value="28">Acción</option>
+                <option value="35">Comedia</option>
+                <option value="18">Drama</option>
+                <option value="27">Terror</option>
+                <option value="878">Ciencia Ficción</option>
+                <option value="10749">Romance</option>
+            </select>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 mb-2">
+            <select class="form-select" [(ngModel)]="filters.year" (change)="loadMoviesWithFilters()">
+                <option value="">Todos los años</option>
+                <option value="2024">2024</option>
+                <option value="2023">2023</option>
+                <option value="2022">2022</option>
+                <option value="2021">2021</option>
+            </select>
+        </div>
+        <div class="col-12 col-sm-12 col-md-4 mb-2">
+            <select class="form-select" [(ngModel)]="filters.sort" (change)="loadMoviesWithFilters()">
+                <option value="popularity.desc">Más populares</option>
+                <option value="release_date.desc">Más recientes</option>
+                <option value="vote_average.desc">Mejor calificadas</option>
+            </select>
+        </div>
+    </div>
+</div>
+
+<!-- Loading Spinner -->
+<div *ngIf="loading" class="text-center my-5">
+    <div class="spinner-border text-danger" role="status">
+        <span class="visually-hidden">Cargando...</span>
+    </div>
+</div>
+
+<!-- Películas Populares -->
+<div class="container" *ngIf="!loading">
+    <h2 class="mb-4">Películas Populares</h2>
+    <div class="row">
+        <div class="col-12 col-sm-6 col-md-4 col-lg-3" *ngFor="let movie of movies">
+            <div class="movie-card fade-in" [routerLink]="['/detalle', movie.id]">
+                <img [src]="moviesService.getImageUrl(movie.poster_path)" [alt]="movie.title" />
+                <div class="movie-card-body">
+                    <div class="movie-title">{{ movie.title }}</div>
+                    <div class="mb-2">
+                        <span class="movie-rating">⭐ {{ movie.vote_average.toFixed(1) }}</span>
+                        <span class="movie-date ms-2">{{ getReleaseYear(movie.release_date) }}</span>
+                    </div>
+                    <div class="movie-overview">{{ movie.overview || 'Sin descripción disponible' }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Botón Cargar Más -->
+    <div class="row mt-4">
+        <div class="col-12 text-center">
+            <button class="btn btn-outline-danger" type="button" (click)="loadMore()">
+                Cargar más películas
+            </button>
+        </div>
+    </div>
+</div>
