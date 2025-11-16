@@ -1,27 +1,68 @@
-# PeliculaswebAngular
+# CineReview - Proyecto Angular
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.17.
+Este proyecto fue generado con [Angular CLI](https://github.com/angular/angular-cli) versión 17.3.17.
 
-## Development server
+## Descripción
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+CineReview es una aplicación web desarrollada en Angular para explorar y descubrir películas. Utiliza la API de The Movie Database (TMDB) para obtener información detallada de películas, incluyendo reseñas, reparto, galerías y más.
 
-## Code scaffolding
+## Características
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- 🎬 **Página de Inicio**: Listado de películas populares con búsqueda y filtros
+- 📝 **Página de Detalle**: Información completa de cada película con reparto y galería
+- 📧 **Página de Contacto**: Formulario para contactar al equipo
+- 🎨 **Diseño Responsive**: Adaptado para móviles, tablets y desktop
+- ⚡ **Routing**: Navegación entre páginas con Angular Router
 
-## Build
+## Servidor de Desarrollo
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+Ejecuta `ng serve` para iniciar el servidor de desarrollo. Navega a `http://localhost:4200/`. La aplicación se recargará automáticamente si cambias alguno de los archivos fuente.
 
-## Running unit tests
+## Generación de Componentes
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+Ejecuta `ng generate component nombre-componente` para generar un nuevo componente. También puedes usar `ng generate directive|pipe|service|class|guard|interface|enum|module`.
 
-## Running end-to-end tests
+## Compilación
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+Ejecuta `ng build` para compilar el proyecto. Los archivos compilados se almacenarán en el directorio `dist/`.
 
-## Further help
+## Ejecutar Pruebas Unitarias
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+Ejecuta `ng test` para ejecutar las pruebas unitarias mediante [Karma](https://karma-runner.github.io).
+
+## Ejecutar Pruebas End-to-End
+
+Ejecuta `ng e2e` para ejecutar las pruebas end-to-end mediante una plataforma de tu elección. Para usar este comando, primero necesitas agregar un paquete que implemente capacidades de pruebas end-to-end.
+
+## Estructura del Proyecto
+
+```
+src/
+├── app/
+│   ├── components/
+│   │   ├── home/          # Página principal
+│   │   ├── movie-detail/  # Detalle de película
+│   │   ├── contacto/      # Página de contacto
+│   │   ├── navbar/        # Barra de navegación
+│   │   └── footer/        # Pie de página
+│   ├── services/
+│   │   └── movies.service.ts  # Servicio para API de películas
+│   └── app.routes.ts      # Configuración de rutas
+└── styles.scss            # Estilos globales
+```
+
+## Tecnologías Utilizadas
+
+- Angular 17
+- TypeScript
+- Bootstrap 5
+- RxJS
+- The Movie Database (TMDB) API
+
+## Ayuda Adicional
+
+Para obtener más ayuda sobre Angular CLI, usa `ng help` o visita la página [Angular CLI Overview and Command Reference](https://angular.io/cli).
+
+## Autor
+
+Desarrollado por Andrés Fonseca
